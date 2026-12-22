@@ -1,0 +1,25 @@
+{
+  "release": "v2026.12.22-rust-rc3",
+  "date": "2026-12-22",
+  "status": "prerelease",
+  "sourceTreeSHA256": "0d7715fdcc534dbd902e7d9526d67c040aff94d06b3ba91a36e6f6ec51366620",
+  "artifacts": {
+    "PORDA-2026.12.22-Rust-RC3-Windows-x64-Setup.exe": {
+      "bytes": 116221712,
+      "sha256": "55db697f5af6c1c24fea88e68efb7fd935ec58b53b3aae858463535b49272642"
+    },
+    "PORDA-2026.12.22-Rust-RC3-macOS-arm64.dmg": {
+      "bytes": 3476142,
+      "sha256": "8dd0ec0ef8a3754800f7936f597d35aba19125e096404d0216bf64cf69ef9c3f"
+    },
+    "PORDA-2026.12.22-Rust-RC3-macOS-arm64.pkg": {
+      "bytes": 2992240,
+      "sha256": "bd14b7fb27b388dbd58f3dc84acc5df40bee53c3a1c7cf6604cdabef7151c7e9"
+    }
+  },
+  "macBundleIdentifier": "com.portdepot.app.rust",
+  "macBundleVersion": "20261222.1",
+  "macMinimumOSDeclared": "13.0",
+  "windowsInstallerVersion": "2026.12.22.1",
+  "privateSourcePublished": false
+}

@@ -1,45 +1,16 @@
 # PORDA · 泊达
 
-本地无限画板文件管理与采集工作台。文件和文件夹是真实磁盘对象，画板保存它们的显示位置、文字注释、空间分组和连线。
+本地无限画板文件管理与采集工作台，用真实文件和文件夹组织资料，画板保留空间位置、注释、分组和连线。
 
-**macOS 最新公开测试版 2026.11.04.1 · 应用版本 1.1.9 · macOS 14+ Apple 芯片**
+**最新 Rust 测试版 RC3，2026.12.22，支持 macOS Apple Silicon 与 Windows x64。**
 
-Windows 保持 **2026.10.13.1 / 1.1.6**；本次仅发布 macOS，不更新 Windows 包。
+[下载 Rust RC3 安装包](https://github.com/Acho001/PORDA/releases/tag/v2026.12.22-rust-rc3) · [安装与验收范围](PORDA-Rust-RC3-Installation.md) · [本版更新与限制](PORDA-Rust-RC3-Release-Notes.md)
 
-PORDA 原名 Port Depot，沿用原应用身份和用户数据目录。
+Mac 提供 DMG 与 PKG，两种方式选择一种即可。Windows 提供中文安装向导。Rust 测试版独立安装与存储，不做整库迁移。安装包尚未完成正式发布者签名及 Apple 公证，完整格式转换与前台拖放仍有验收缺口。请使用资料副本试用。
 
-## 本版更新
+原 Python 版仍保留 [Mac 2026.11.04.1](https://github.com/Acho001/PORDA/releases/tag/v2026.11.04.1) 与 [Windows 2026.10.13.1](https://github.com/Acho001/PORDA/releases/tag/v2026.10.13.1)。旧版文档描述对应历史包，不代表 Rust 版已有相同功能覆盖。
 
-- **直接选择格式**：右键“格式转换”打开 Filee 风格环形菜单，点击目标格式即转换；每页最多 8 项，支持分页和键盘，无需搜索。
-- **图片注释与菜单互斥**：打开右键菜单时收起图片注释预览；注释输入保持焦点，菜单、注释与侧栏独立滚动，不再缩放背后画板。
-- **减少大画板重复绘制**：视口按帧合并更新，保留小地图位图及未变化的连线，缓存节点尺寸；图片加载、缩放与跨画板切换正确刷新几何。
-- 保留真实文件转换、原文件保护、重名不覆盖及撤销；继续自带 Filee CLI 2.2.0 与兼容 macOS 14 的官方 7-Zip 26.05。
-- 保留独立圆形文件夹同步按钮、按层目录读取、只读后台轮询、截图采集、采集港暂存与调度、T 文本工具及系统原生文件复制粘贴。
-
-转换能力由包内及本机实际可用引擎决定，并非所有上游格式都能在此包中转换。未额外打包 FFmpeg、LibreOffice 等大型可选引擎。新增的转换运行环境使 Mac 包体积高于上一版。
-
-## 下载与安装
-
-| 平台 | 下载 |
-| --- | --- |
-| macOS 14+ Apple Silicon（本次更新） | [2026.11.04.1 Mac Release](https://github.com/Acho001/PORDA/releases/tag/v2026.11.04.1) · `PORDA-2026.11.04.1-macOS-arm64.dmg` |
-| Windows x64（保持原版） | [2026.10.13.1 Windows Release](https://github.com/Acho001/PORDA/releases/tag/v2026.10.13.1) · `PORDA-2026.10.13.1-Windows-x64-Setup.exe` |
-
-macOS：退出正在运行的 PORDA，打开 DMG，将 **PORDA.app** 拖入“应用程序”并替换原版本。仅保留一个最新版应用入口。数据继续位于 `~/Library/Application Support/Port Depot`，更新时不要删除该目录。详见 [macOS 说明](README-PORDA-macOS.txt)。
-
-本次 Mac 包为本地 ad-hoc 签名，未进行 Apple Developer ID 签名或公证。请核对发布来源及 SHA256SUMS.txt；系统阻止打开时，可在系统设置“隐私与安全性”中针对 PORDA 允许打开。
-
-## 操作与验证范围
-
-文件复制粘贴使用系统原生文件体系。外部文件拖入移动原件，文件选择器导入执行复制。纯文字注释保存在画板，不生成 TXT；组是空间集合，删除组保留文件。文件节点删除操作真实源文件。导出包包含真实文件与画板 JSON；导入 ZIP 后保留原 ZIP。
-
-本次通过 **51 项文件回归、141 项连接算法用例、画板状态测试、30 项包内检查、12 项既有交互回归**，以及注释/菜单、转换和性能交叉测试。实际包内引擎完成 PNG→JPG/PDF、Markdown→HTML、ZIP→7Z；原件保留及撤销通过。
-
-另以独立临时应用和合成资料完成 **14 项 Mac 原生 WKWebView 检查**：画板进入、注释与菜单互斥、中文输入保存、连线修改、环形菜单点击与键盘分页、真实 JPG 文件及撤销、正常启动关闭。临时应用已注销清理；本轮没有替换本机原有安装。
-
-千节点合成画板的 Chrome 对照测试显示平移/缩放/拖动长帧明显减少；五千节点仍有初始加载、缩放和拖动瓶颈。性能测试不是原生帧率承诺。未在物理 macOS 14 测试，未穷举格式，未重测原生截图与 Finder 拖拽手势。Windows 本次暂停构建与验收。详见 [安装与验证](PORDA-Installation-and-Validation.md) 和 [性能与审查说明](PORDA-Performance-and-Review.md)。
-
-公开仓库提供安装包、更新说明、许可和校验值；私有应用源码、构建输入与个人项目不公开。配套 Skill 保留 [portdepot-canvas-agent](portdepot-canvas-agent/SKILL.md) 标识，本次未另发 Skill 包。
+本仓库只发布安装包、更新说明、许可和校验信息，完整私有应用源码与用户资料不在公开发行范围内。
 
 ## 公开发行范围与许可
 

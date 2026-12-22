@@ -1,3 +1,5 @@
+历史普通版安装说明。Rust RC3 请参阅 PORDA-Rust-RC3-Installation.md。
+
 PORDA · 泊达 2026.10.13.1 — Windows x64 公开测试版
 程序／安装器版本：1.1.6
 

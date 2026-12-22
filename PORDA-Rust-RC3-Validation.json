@@ -1,0 +1,30 @@
+{
+  "macOS": {
+    "pkgPayloadMatchesApp": true,
+    "files": 144,
+    "signature": "ad-hoc",
+    "pkgSigned": false,
+    "notarized": false,
+    "version": "2026.12.22"
+  },
+  "Windows": {
+    "version": "2026.12.22.1",
+    "platform": "windows-x64",
+    "isolatedInstall": true,
+    "shortcuts": true,
+    "installedAppsVersion": true,
+    "installedPayloadMatches": true,
+    "sameVersionReinstall": true,
+    "installedAppRegression": true,
+    "uninstallPreservesExtraAndNeighbor": true,
+    "signature": "NotSigned",
+    "sha256": "55db697f5af6c1c24fea88e68efb7fd935ec58b53b3aae858463535b49272642",
+    "bytes": 116221712,
+    "originalInstallationRegistrationRestored": true
+  },
+  "macDMGStartup": true,
+  "macNativeRegression": true,
+  "WindowsForegroundDragDropVerified": false,
+  "crossApplicationFileClipboardVerified": false,
+  "realScreenPermissionVerified": false
+}

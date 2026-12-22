@@ -1,3 +1,5 @@
+历史普通版安装说明。Rust RC3 请参阅 PORDA-Rust-RC3-Installation.md。
+
 PORDA · 泊达 — macOS 2026.11.04.1 / 应用版本 1.1.9
 
 Apple Silicon（M系列芯片），macOS14或更新。
